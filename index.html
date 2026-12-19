@@ -38,6 +38,11 @@
   .sinal{color:#5a6a62;font-size:.9rem;text-align:right}
   #enviar{width:100%;background:#25d366;border:0;color:#06351a;font-weight:800;font-size:1.05rem;border-radius:12px;padding:.85rem;cursor:pointer;margin-top:1rem}
   #fechar{width:100%;background:none;border:0;color:#5a6a62;padding:.6rem;cursor:pointer}
+  .card{position:relative}
+  .badge-qtd{position:absolute;top:.55rem;right:.55rem;background:var(--vermelho);color:#fff;font-weight:800;border-radius:999px;min-width:28px;height:28px;display:none;align-items:center;justify-content:center;padding:0 .45rem;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:2}
+  #btn-sacola{position:fixed;top:.8rem;right:.8rem;z-index:50;background:var(--dourado);color:#231a05;border:0;border-radius:999px;padding:.65rem 1rem;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+  #btn-sacola .num{background:var(--vermelho);color:#fff;border-radius:999px;padding:.05rem .5rem;margin-left:.35rem}
+  #esvaziar{width:100%;background:none;border:1.5px solid var(--vermelho);color:var(--vermelho);font-weight:700;border-radius:12px;padding:.65rem;cursor:pointer;margin-top:.6rem}
   footer{text-align:center;color:#5a6a62;padding:2rem 1rem 6rem}
 </style>
 </head>
@@ -46,6 +51,7 @@
   <h1>Gourmets da Gigi</h1>
   <p>Cardápio de Natal 2026 — que doce não pode faltar na sua mesa?</p>
 </header>
+<button id="btn-sacola" onclick="abrirCarrinho()">🛍️ Sacola<span class="num" id="sacola-num">0</span></button>
 <div class="aviso">🎄 Pedidos até 20/12, mediante sinal de 50%</div>
 <main id="catalogo"></main>
 <footer>Gourmets da Gigi · Encomendas pelo WhatsApp (11) 96953-9074 · Feliz Natal! 🎄</footer>
@@ -72,6 +78,7 @@
   <label>Seu nome</label><input id="nome" placeholder="Como podemos te chamar?">
   <label>Data de entrega/retirada</label><input id="data" type="date">
   <label>Observações (opcional)</label><textarea id="obs" rows="2" placeholder="Ex.: entregar no endereço..., sem amendoim..."></textarea>
+  <button id="esvaziar" onclick="esvaziarCarrinho()">🗑️ Esvaziar sacola</button>
   <button id="enviar" onclick="enviarWhats()">Enviar pedido pelo WhatsApp</button>
   <button id="fechar" onclick="document.getElementById('dlg').close()">Continuar escolhendo</button>
 </dialog>
@@ -124,7 +131,8 @@ function montar(){
       const botoes = tamanhos.length>1
         ? `<div class="tamanhos">${tamanhos.map(t=>`<button onclick="adicionar('${nome}','${t.rotulo}',${t.preco})">Tam. ${t.rotulo}<br>${brl(t.preco)}</button>`).join('')}</div>`
         : `<div class="preco-unico"><button onclick="adicionar('${nome}','${tamanhos[0].rotulo}',${tamanhos[0].preco})">Adicionar · ${brl(tamanhos[0].preco)}</button></div>`;
-      card.innerHTML = `<img src="${IMGS[img]}" alt="${nome}" loading="lazy">
+      card.dataset.nome = nome;
+      card.innerHTML = `<span class="badge-qtd"></span><img src="${IMGS[img]}" alt="${nome}" loading="lazy">
         <div class="body"><h3>${nome}</h3>${botoes}</div>`;
       grid.appendChild(card);
     }
@@ -145,7 +153,22 @@ function mudarQtd(chave,delta){
 function subtotal(){ let t=0; for(const i of carrinho.values()) t+=i.preco*i.qtd; return t; }
 function frete(){ const v=document.getElementById('entrega')?.value||'0|'; const f=parseFloat(v.split('|')[0]); return f>0?f:0; }
 function totalPedido(){ return subtotal()+frete(); }
+function esvaziarCarrinho(){
+  carrinho.clear(); atualizarBarra();
+  document.getElementById('dlg').close();
+}
+function atualizarBadges(){
+  let total=0; const porNome={};
+  for(const i of carrinho.values()){ total+=i.qtd; porNome[i.nome]=(porNome[i.nome]||0)+i.qtd; }
+  document.getElementById('sacola-num').textContent = total;
+  document.querySelectorAll('.card').forEach(card=>{
+    const q = porNome[card.dataset.nome]||0;
+    const badge = card.querySelector('.badge-qtd');
+    badge.textContent = q; badge.style.display = q? 'flex':'none';
+  });
+}
 function atualizarBarra(){
+  atualizarBadges();
   const barra = document.getElementById('barra-carrinho');
   let qtd=0; for(const i of carrinho.values()) qtd+=i.qtd;
   barra.style.display = qtd? 'flex':'none';
