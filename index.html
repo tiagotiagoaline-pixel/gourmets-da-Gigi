@@ -29,8 +29,8 @@
   .stepper .qtd-menu{min-width:1.2rem;text-align:center;font-weight:800;font-size:.95rem}
   .tamanhos button{position:relative;flex:1;border:1.5px solid var(--verde);background:#fff;color:var(--verde);border-radius:10px;padding:.55rem .3rem;font-weight:700;cursor:pointer;font-size:.92rem}
   .tamanhos button:hover,.tamanhos button:active{background:var(--verde);color:#fff}
-  .preco-unico{margin-top:auto}
-  .preco-unico button{position:relative;width:100%;border:0;background:var(--verde);color:#fff;border-radius:10px;padding:.65rem;font-weight:700;cursor:pointer;font-size:1rem}
+  .preco-unico{margin-top:auto;display:flex;flex-direction:column;gap:.35rem}
+  .preco-unico button{position:relative;width:100%;border:1.5px solid var(--verde);background:#fff;color:var(--verde);border-radius:10px;padding:.55rem .3rem;font-weight:700;cursor:pointer;font-size:.92rem}
   #barra-carrinho{position:fixed;left:0;right:0;bottom:0;background:var(--verde);color:#fff;padding:.8rem 1rem;display:none;justify-content:space-between;align-items:center;gap:1rem;box-shadow:0 -2px 12px rgba(0,0,0,.25)}
   #barra-carrinho button{background:var(--dourado);border:0;color:#231a05;font-weight:800;border-radius:10px;padding:.7rem 1.1rem;cursor:pointer;font-size:1rem}
   dialog{border:0;border-radius:16px;max-width:480px;width:calc(100% - 2rem);padding:1.2rem}
@@ -142,7 +142,7 @@ function montar(){
         </div>`;
       const botoes = tamanhos.length>1
         ? `<div class="tamanhos">${tamanhos.map(t=>`<div class="opcao"><button onclick="adicionar('${nome}','${t.rotulo}',${t.preco})">Tam. ${t.rotulo}<br>${brl(t.preco)}</button>${stepper(t)}</div>`).join('')}</div>`
-        : `<div class="preco-unico"><button onclick="adicionar('${nome}','${tamanhos[0].rotulo}',${tamanhos[0].preco})">Adicionar · ${brl(tamanhos[0].preco)}</button>${stepper(tamanhos[0])}</div>`;
+        : `<div class="preco-unico"><button onclick="adicionar('${nome}','${tamanhos[0].rotulo}',${tamanhos[0].preco})">${brl(tamanhos[0].preco)}</button>${stepper(tamanhos[0])}</div>`;
       card.dataset.nome = nome;
       card.innerHTML = `<span class="badge-qtd"></span><img src="${IMGS[img]}" alt="${nome}" loading="lazy">
         <div class="body"><h3>${nome}</h3>${botoes}</div>`;
