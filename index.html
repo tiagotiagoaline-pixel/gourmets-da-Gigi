@@ -21,10 +21,10 @@
   .card .body{padding:.8rem .9rem 1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
   .card h3{margin:0;font-size:1.05rem}
   .tamanhos{display:flex;gap:.5rem;margin-top:auto}
-  .tamanhos button{flex:1;border:1.5px solid var(--verde);background:#fff;color:var(--verde);border-radius:10px;padding:.55rem .3rem;font-weight:700;cursor:pointer;font-size:.92rem}
+  .tamanhos button{position:relative;flex:1;border:1.5px solid var(--verde);background:#fff;color:var(--verde);border-radius:10px;padding:.55rem .3rem;font-weight:700;cursor:pointer;font-size:.92rem}
   .tamanhos button:hover,.tamanhos button:active{background:var(--verde);color:#fff}
   .preco-unico{margin-top:auto}
-  .preco-unico button{width:100%;border:0;background:var(--verde);color:#fff;border-radius:10px;padding:.65rem;font-weight:700;cursor:pointer;font-size:1rem}
+  .preco-unico button{position:relative;width:100%;border:0;background:var(--verde);color:#fff;border-radius:10px;padding:.65rem;font-weight:700;cursor:pointer;font-size:1rem}
   #barra-carrinho{position:fixed;left:0;right:0;bottom:0;background:var(--verde);color:#fff;padding:.8rem 1rem;display:none;justify-content:space-between;align-items:center;gap:1rem;box-shadow:0 -2px 12px rgba(0,0,0,.25)}
   #barra-carrinho button{background:var(--dourado);border:0;color:#231a05;font-weight:800;border-radius:10px;padding:.7rem 1.1rem;cursor:pointer;font-size:1rem}
   dialog{border:0;border-radius:16px;max-width:480px;width:calc(100% - 2rem);padding:1.2rem}
@@ -42,6 +42,7 @@
   .badge-qtd{position:absolute;top:.55rem;right:.55rem;background:var(--vermelho);color:#fff;font-weight:800;border-radius:999px;min-width:28px;height:28px;display:none;align-items:center;justify-content:center;padding:0 .45rem;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:2}
   #btn-sacola{position:fixed;top:.8rem;right:.8rem;z-index:50;background:var(--dourado);color:#231a05;border:0;border-radius:999px;padding:.65rem 1rem;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.3)}
   #btn-sacola .num{background:var(--vermelho);color:#fff;border-radius:999px;padding:.05rem .5rem;margin-left:.35rem}
+  .badge-tam{position:absolute;top:-9px;right:-6px;background:var(--vermelho);color:#fff;font-weight:800;border-radius:999px;min-width:24px;height:24px;display:none;align-items:center;justify-content:center;padding:0 .35rem;font-size:.85rem;box-shadow:0 2px 5px rgba(0,0,0,.3);z-index:3}
   #esvaziar{width:100%;background:none;border:1.5px solid var(--vermelho);color:var(--vermelho);font-weight:700;border-radius:12px;padding:.65rem;cursor:pointer;margin-top:.6rem}
   footer{text-align:center;color:#5a6a62;padding:2rem 1rem 6rem}
 </style>
@@ -129,8 +130,8 @@ function montar(){
       const tamanhos = tam || cat.tamanhos;
       const card = document.createElement('article'); card.className='card';
       const botoes = tamanhos.length>1
-        ? `<div class="tamanhos">${tamanhos.map(t=>`<button onclick="adicionar('${nome}','${t.rotulo}',${t.preco})">Tam. ${t.rotulo}<br>${brl(t.preco)}</button>`).join('')}</div>`
-        : `<div class="preco-unico"><button onclick="adicionar('${nome}','${tamanhos[0].rotulo}',${tamanhos[0].preco})">Adicionar · ${brl(tamanhos[0].preco)}</button></div>`;
+        ? `<div class="tamanhos">${tamanhos.map(t=>`<button onclick="adicionar('${nome}','${t.rotulo}',${t.preco})"><span class="badge-tam" data-chave="${nome}|${t.rotulo}"></span>Tam. ${t.rotulo}<br>${brl(t.preco)}</button>`).join('')}</div>`
+        : `<div class="preco-unico"><button onclick="adicionar('${nome}','${tamanhos[0].rotulo}',${tamanhos[0].preco})"><span class="badge-tam" data-chave="${nome}|${tamanhos[0].rotulo}"></span>Adicionar · ${brl(tamanhos[0].preco)}</button></div>`;
       card.dataset.nome = nome;
       card.innerHTML = `<span class="badge-qtd"></span><img src="${IMGS[img]}" alt="${nome}" loading="lazy">
         <div class="body"><h3>${nome}</h3>${botoes}</div>`;
@@ -161,9 +162,9 @@ function atualizarBadges(){
   let total=0; const porNome={};
   for(const i of carrinho.values()){ total+=i.qtd; porNome[i.nome]=(porNome[i.nome]||0)+i.qtd; }
   document.getElementById('sacola-num').textContent = total;
-  document.querySelectorAll('.card').forEach(card=>{
-    const q = porNome[card.dataset.nome]||0;
-    const badge = card.querySelector('.badge-qtd');
+  document.querySelectorAll('.badge-tam').forEach(badge=>{
+    const item = carrinho.get(badge.dataset.chave);
+    const q = item? item.qtd:0;
     badge.textContent = q; badge.style.display = q? 'flex':'none';
   });
 }
