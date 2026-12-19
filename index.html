@@ -40,8 +40,8 @@
   #fechar{width:100%;background:none;border:0;color:#5a6a62;padding:.6rem;cursor:pointer}
   .card{position:relative}
   .badge-qtd{position:absolute;top:.55rem;right:.55rem;background:var(--vermelho);color:#fff;font-weight:800;border-radius:999px;min-width:28px;height:28px;display:none;align-items:center;justify-content:center;padding:0 .45rem;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:2}
-  #btn-sacola{position:fixed;top:.8rem;right:.8rem;z-index:50;background:var(--dourado);color:#231a05;border:0;border-radius:999px;padding:.65rem 1rem;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.3)}
-  #btn-sacola .num{background:var(--vermelho);color:#fff;border-radius:999px;padding:.05rem .5rem;margin-left:.35rem}
+  #btn-sacola{position:fixed;top:.6rem;right:.6rem;z-index:50;background:var(--dourado);border:0;border-radius:50%;width:52px;height:52px;font-size:1.45rem;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+  #btn-sacola .num{position:absolute;top:-4px;right:-4px;background:var(--vermelho);color:#fff;border-radius:999px;min-width:22px;height:22px;display:flex;align-items:center;justify-content:center;padding:0 .3rem;font-size:.8rem;font-weight:800}
   .badge-tam{position:absolute;top:-9px;right:-6px;background:var(--vermelho);color:#fff;font-weight:800;border-radius:999px;min-width:24px;height:24px;display:none;align-items:center;justify-content:center;padding:0 .35rem;font-size:.85rem;box-shadow:0 2px 5px rgba(0,0,0,.3);z-index:3}
   #esvaziar{width:100%;background:none;border:1.5px solid var(--vermelho);color:var(--vermelho);font-weight:700;border-radius:12px;padding:.65rem;cursor:pointer;margin-top:.6rem}
   footer{text-align:center;color:#5a6a62;padding:2rem 1rem 6rem}
@@ -52,7 +52,7 @@
   <h1>Gourmets da Gigi</h1>
   <p>Cardápio de Natal 2026 — que doce não pode faltar na sua mesa?</p>
 </header>
-<button id="btn-sacola" onclick="abrirCarrinho()">🛍️ Sacola<span class="num" id="sacola-num">0</span></button>
+<button id="btn-sacola" onclick="abrirCarrinho()" aria-label="Abrir sacola">🛒<span class="num" id="sacola-num">0</span></button>
 <div class="aviso">🎄 Pedidos até 20/12, mediante sinal de 50%</div>
 <main id="catalogo"></main>
 <footer>Gourmets da Gigi · Encomendas pelo WhatsApp (11) 96953-9074 · Feliz Natal! 🎄</footer>
